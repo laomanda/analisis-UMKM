@@ -1,0 +1,34 @@
+import { toPng } from 'html-to-image';
+import { AUDIT_CARD_SIZE } from './auditCardLabels';
+
+export async function downloadAuditCardAsPng(node: HTMLElement | null, filename: string): Promise<void> {
+  if (!node) {
+    throw new Error('Kartu audit belum siap. Coba lagi.');
+  }
+
+  if ('fonts' in document) {
+    await document.fonts.ready;
+  }
+
+  const dataUrl = await toPng(node, {
+    cacheBust: true,
+    pixelRatio: 2,
+    backgroundColor: '#F8FAFC',
+    width: AUDIT_CARD_SIZE.width,
+    height: AUDIT_CARD_SIZE.height,
+    canvasWidth: AUDIT_CARD_SIZE.width / 2,
+    canvasHeight: AUDIT_CARD_SIZE.height / 2,
+    style: {
+      width: `${AUDIT_CARD_SIZE.width}px`,
+      height: `${AUDIT_CARD_SIZE.height}px`,
+      transform: 'none',
+    },
+  });
+
+  const link = document.createElement('a');
+  link.href = dataUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}

@@ -1,0 +1,26 @@
+{
+  "name": "warasusaha",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace=web",
+    "dev:api": "npm run dev --workspace=api",
+    "build": "npm run build --workspace=web && npm run build --workspace=api",
+    "build:web": "npm run build --workspace=web",
+    "build:api": "npm run build --workspace=api",
+    "start:api": "npm run start --workspace=api",
+    "preview:web": "npm run preview --workspace=web",
+    "typecheck": "npm run typecheck --workspace=web && npm run typecheck --workspace=api && npm run typecheck --workspace=@warasusaha/shared",
+    "typecheck:web": "npm run typecheck --workspace=web",
+    "typecheck:api": "npm run typecheck --workspace=api",
+    "typecheck:shared": "npm run typecheck --workspace=@warasusaha/shared",
+    "lint": "echo \"Lint not setup yet\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
