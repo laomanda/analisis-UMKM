@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://warasusaha-web-102804610652.asia-southeast2.run.app/sitemap.xml

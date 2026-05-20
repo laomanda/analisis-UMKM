@@ -39,7 +39,7 @@ export function Navbar() {
       >
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="WarasUsaha beranda">
           <span className="grid size-10 shrink-0 place-items-center rounded-[14px] bg-[linear-gradient(145deg,#ffffff,var(--mint))] shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-white sm:size-11">
-            <img src="/favicon.webp" alt="" className="size-7 object-contain sm:size-8" />
+            <img src="/favicon.webp" alt="Logo WarasUsaha" className="size-7 object-contain sm:size-8" />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-base font-bold leading-tight text-[var(--ink)] sm:text-lg">WarasUsaha</span>

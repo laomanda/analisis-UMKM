@@ -1,0 +1,23 @@
+steps:
+  # Build Docker Image untuk Web Frontend dengan inject API URL
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build', 
+      '--build-arg', 'VITE_API_BASE_URL=${_VITE_API_BASE_URL}',
+      '-t', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/web:latest', 
+      '-f', 'Dockerfile.web', 
+      '.'
+    ]
+  # Push Image ke Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/web:latest']
+  # Deploy ke Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: [
+      'run', 'deploy', 'warasusaha-web',
+      '--image', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/web:latest',
+      '--region', 'asia-southeast2',
+      '--platform', 'managed',
+      '--allow-unauthenticated'
+    ]

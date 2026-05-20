@@ -1,0 +1,22 @@
+steps:
+  # Build Docker Image untuk API
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build', 
+      '-t', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/api:latest', 
+      '-f', 'Dockerfile.api', 
+      '.'
+    ]
+  # Push Image ke Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/api:latest']
+  # Deploy ke Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: [
+      'run', 'deploy', 'warasusaha-api',
+      '--image', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/warasusaha-repo/api:latest',
+      '--region', 'asia-southeast2',
+      '--platform', 'managed',
+      '--allow-unauthenticated'
+    ]

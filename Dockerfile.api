@@ -1,0 +1,46 @@
+# Dockerfile untuk Backend API (Fastify) dalam Monorepo
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy root package.json dan lockfile
+COPY package*.json ./
+# Copy workspace package.json files
+COPY apps/api/package*.json ./apps/api/
+COPY packages/shared/package*.json ./packages/shared/
+
+# Install semua dependencies (termasuk devDependencies untuk build)
+RUN npm ci
+
+# Copy seluruh source code
+COPY . .
+
+# Build workspace api dan shared
+RUN npm run build --workspace=api
+
+# Stage 2: Production image
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# Set environment
+ENV NODE_ENV=production
+ENV PORT=8080
+
+# Copy root package.json dan lockfile
+COPY package*.json ./
+# Copy workspace package.json files untuk runtime
+COPY apps/api/package*.json ./apps/api/
+COPY packages/shared/package*.json ./packages/shared/
+
+# Install hanya production dependencies
+RUN npm ci --only=production
+
+# Copy build output dan file yang diperlukan dari stage builder
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/packages/shared/src ./packages/shared/src
+
+EXPOSE 8080
+
+# Jalankan backend API
+CMD ["npm", "run", "start", "--workspace=api"]
